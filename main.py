@@ -9,7 +9,7 @@ def cover_size(adj, n):
     full = (1 << n) - 1
 
     def deg(alive, v):
-        return bin(adj[v] & alive).count("1")
+        return (adj[v] & alive).bit_count()
 
     def matching_lb(alive):
         used = 0
